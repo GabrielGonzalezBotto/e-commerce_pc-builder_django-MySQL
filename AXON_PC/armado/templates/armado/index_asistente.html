@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Axon PC - Configurar Asistente{% endblock %}
+
+{% block content %}
+
+<div class="asistente-index">
+    <div class="asistente-index-conteiner bg-body bg-text">
+
+        <h1 class="asistente-title-main">
+            ¡Diseñemos tu <span style="color: var(--color-acento);">PC Ideal</span>
+        </h1>
+        <p style="color: var(--color-text-2); margin-bottom: 30px;">Contanos tu objetivo y tu presupuesto para que el asistente filtre los mejores componenetes compatibles para vos.</p>
+
+        <form action="{% url 'asistente_armado' %}" class="asistente-formulario">
+            {% csfr_token %}
+            <!-- campo oculto para avisar a la vista qye es el formulario de perfil-->
+            <input type="hidden" name="configurar_perfil" value="1">
+
+            <!-- SELECCION DE OBJETIVOS -->
+            <label class="main-label"></label>
+            <div class="asistente-opciones">
+
+                <label class="label-opciones">
+                    <input type="radio" name="objetivo" value="gaming" required class="input-objetivo">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <strong>Gaming / Streaming</strong>
+                </label>
+
+                <label class="label-opciones">
+                    <input type="radio" name="objetivo" value="diseno" required class="input-objetivo">
+                    <i  class="fa-solid fa-palette"></i>
+                    <strong>Diseño / Edición 4k</strong>
+                </label>
+
+                <label class="label-opciones">
+                    <input type="radio" name="objetivo" value="oficina" required class="input-objetivo">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <strong>Oficina / Estudio</strong>
+                </label>
+
+                <label class="label-opciones">
+                    <input type="radio" name="objetivo" value="mixto" required class="input-objetivo">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <strong>Trabajo / Gaming</strong>
+                </label>
+            </div>
+
+            <!-- FILTRO DE PRESUSPUESTO -->
+            <label for="presupuesto" class="label-presupuesto">2. Presupuesto máximo por componente (opcional)</label>
+            <p class="presupuesto-txt">Dejalo en blanco si no tenés un límite estricto de dinero por pieza.</p>
+            <input type="number" id="presupuesto" name="presuouesto" placeholder="Ej: 250000" min="0" calss="input-presupuesto">
+
+            <button type="submit" class="card-prod-btn" style="background-color: var(--color-acento); width: 100%; padding: 14px; font-size: 1.1rem; text-transform: uppercase; color: white; border: none; cursor: pointer; border-radius: 4px; font-weight: bold;">
+                Comenzar Armado <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </form>
+        
+    </div>
+</div>
+
+{% endblock %}
