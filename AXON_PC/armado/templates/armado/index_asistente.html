@@ -13,8 +13,8 @@
         </h1>
         <p style="color: var(--color-text-2); margin-bottom: 30px;">Contanos tu objetivo y tu presupuesto para que el asistente filtre los mejores componenetes compatibles para vos.</p>
 
-        <form action="{% url 'asistente_armado' %}" class="asistente-formulario">
-            {% csfr_token %}
+        <form method="POST" action="{% url 'asistente_armado' %}" class="asistente-formulario">
+            {% csrf_token %}
             <!-- campo oculto para avisar a la vista qye es el formulario de perfil-->
             <input type="hidden" name="configurar_perfil" value="1">
 

@@ -130,12 +130,21 @@ def asistente_armado(request):
     elif paso_actual == 'accesorio':
         productos_filtrados = Producto.objects.filter(categoria__nombre__iexact='accesorio', stock__gt=0)
 
-    elif perfil['objetivo']:
-        productos_filtrados = productos_filtrados.filter(objetivo=perfil['objetivo'])
-
-    elif perfil['presupuesto']:
+    if perfil.get('presupuesto') and productos_filtrados:
         productos_filtrados = productos_filtrados.filter(precio__lte=float(perfil['presupuesto']))
-        
+
+    if perfil.get('objetivo') and productos_filtrados:
+        from django.db.models import Q
+
+        if perfil['objetivo'] == 'mixto':
+            productos_filtrados = productos_filtrados.filter(
+                Q(objetivo='gaming') | Q(objetivo='oficina') | Q(objetivo='mixto') | Q(objetivo__isnull=True) | Q(objetivo='')
+            )
+        else:
+            productos_filtrados = productos_filtrados.filter(
+                Q(objetivo=perfil['objetivo'])|  Q(objetivo__isnull=True) | Q(objetivo='')
+                )
+    
     #Paginacion reutilizada de tienda,html
     paginator = Paginator(productos_filtrados, 2)
     page_number = request.GET.get('page')
@@ -168,6 +177,7 @@ def asistente_armado(request):
         'tiene_productos_reales': tiene_productos_reales,
         'productos': page_obj,
         'armado': armado,
+        'perfil': perfil,
         'cpu_elegido': Producto.objects.filter(id=armado.get('procesador')).first() if armado.get('procesador') not in [None, 'omitido'] else None,
         'mother_elegida': Producto.objects.filter(id=armado.get('placa_madre')).first() if armado.get('placa_madre') not in [None, 'omitido'] else None,
         'ram_elegida': Producto.objects.filter(id=armado.get('memoria_ram')).first() if armado.get('memoria_ram') not in [None, 'omitido'] else None,
@@ -239,6 +249,11 @@ def reiniciar_armado(request):
         'cooler': None,
         'pantalla': None,
         'accesorio': None,
+    }
+
+    request.session['asistente_perfil'] = {
+        'presupuesto': None,
+        'objetivo': None
     }
     request.session.modified = True
     return redirect('asistente_armado')
