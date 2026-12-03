@@ -1670,7 +1670,8 @@ form button:hover {
 }
 
 .label-opciones i {
-    display: block;
+    position: relative;
+    /*display: block;*/
     font-size: 24px;
     color: var(--color-acento);
     margin-bottom: 5px;
