@@ -130,20 +130,46 @@ def asistente_armado(request):
     elif paso_actual == 'accesorio':
         productos_filtrados = Producto.objects.filter(categoria__nombre__iexact='accesorio', stock__gt=0)
 
-    if perfil.get('presupuesto') and productos_filtrados:
-        productos_filtrados = productos_filtrados.filter(precio__lte=float(perfil['presupuesto']))
 
+    # --- CALCULO DE PRESUPUESTO ---
+    presupuesto_inicial = perfil.get('presupuesto')
+    total_acumulado = 0
+    plata_restante = 0
+    se_paso = False
+
+    # TRAEMOS OBJETOS PARA SUMAR PREUSPUESTO
+    cpu = Producto.objects.filter(id=armado.get('procesador')).first() if armado.get('procesador') not in [None, 'omitido'] else None
+    mother = Producto.objects.filter(id=armado.get('placa_madre')).first() if armado.get('placa_madre') not in [None, 'omitido'] else None
+    ram = Producto.objects.filter(id=armado.get('memoria_ram')).first() if armado.get('memoria_ram') not in [None, 'omitido'] else None
+    gpu = Producto.objects.filter(id=armado.get('placa_madre')).first() if armado.get('tarjeta_grafica') not in [None, 'omitido'] else None
+    disco = Producto.objects.filter(id=armado.get('almacenamiento')).first() if armado.get('almacenamiento') not in [None, 'omitido'] else None
+    gabinete = Producto.objects.filter(id=armado.get('gabinete')).first() if armado.get('gabinete') not in [None, 'omitido'] else None
+    fuente = Producto.objects.filter(id=armado.get('fuente')).first() if armado.get('fuente') not in [None, 'omitido'] else None
+    cooler = Producto.objects.filter(id=armado.get('cooler')).first() if armado.get('cooler') not in [None, 'omitido'] else None
+    pantalla = Producto.objects.filter(id=armado.get('pantallas')).first() if armado.get('pantallas') not in [None, 'omitido'] else None
+    accesorio = Producto.objects.filter(id=armado.get('accesorios')).first() if armado.get('accesorios') not in [None, 'omitido'] else None
+
+    componentes_elegidos = [cpu, mother, ram, gpu, disco, gabinete, fuente, cooler, pantalla, accesorio]
+
+    for comp in componentes_elegidos:
+        if comp:
+            total_acumulado += float(comp.precio)
+
+    if presupuesto_inicial:
+        presupuesto_inicial = float(presupuesto_inicial)
+        plata_restante = presupuesto_inicial - total_acumulado
+        if total_acumulado > presupuesto_inicial:
+            se_paso = True
+
+    # --- FILTRADO DE OBJATIVO --- 
     if perfil.get('objetivo') and productos_filtrados:
         from django.db.models import Q
-
         if perfil['objetivo'] == 'mixto':
             productos_filtrados = productos_filtrados.filter(
                 Q(objetivo='gaming') | Q(objetivo='oficina') | Q(objetivo='mixto') | Q(objetivo__isnull=True) | Q(objetivo='')
             )
         else:
-            productos_filtrados = productos_filtrados.filter(
-                Q(objetivo=perfil['objetivo'])|  Q(objetivo__isnull=True) | Q(objetivo='')
-                )
+            productos_filtrados = productos_filtrados.filter(Q(objetivo=perfil['objetivo']) | Q(objetivo__isnull=True) | Q(objetivo=''))
     
     #Paginacion reutilizada de tienda,html
     paginator = Paginator(productos_filtrados, 2)
@@ -178,6 +204,10 @@ def asistente_armado(request):
         'productos': page_obj,
         'armado': armado,
         'perfil': perfil,
+        'presupuesto_inicial': presupuesto_inicial,
+        'total_acumulado': total_acumulado,
+        'plata_restante': abs(plata_restante),
+        'se_paso': se_paso,
         'cpu_elegido': Producto.objects.filter(id=armado.get('procesador')).first() if armado.get('procesador') not in [None, 'omitido'] else None,
         'mother_elegida': Producto.objects.filter(id=armado.get('placa_madre')).first() if armado.get('placa_madre') not in [None, 'omitido'] else None,
         'ram_elegida': Producto.objects.filter(id=armado.get('memoria_ram')).first() if armado.get('memoria_ram') not in [None, 'omitido'] else None,
