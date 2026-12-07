@@ -32,6 +32,7 @@ def asistente_armado(request):
 
     #Formulario del paso 0
     if request.method == 'POST' and 'configurar_perfil' in request.POST:
+        print("DATOS DEL FORMULARIO:", request.POST)
         perfil['presupuesto'] = request.POST.get('presupuesto') or None
         perfil['objetivo'] = request.POST.get('objetivo') or None
         request.session['asistente_perfil'] = perfil

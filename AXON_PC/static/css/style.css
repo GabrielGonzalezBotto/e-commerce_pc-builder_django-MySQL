@@ -1719,6 +1719,46 @@ form button:hover {
     font-weight: 700;
 }
 
+/*------- BARRA DE PRESUPUESTO -------*/
+.bar-presupuesto {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--color-text-2);
+}
+
+.presuspuesto-inicial {
+    display: flex;
+    color: var(--color-text-1);
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 1rem;
+}
+
+.gasto-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 1rem;
+    {% if se_paso %}
+        color: var(--color-error); 
+        font-weight: 700;
+    {% endif %}
+}
+
+.se-paso {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 1rem;
+    {% if se_paso %}
+        color: var(--color-error);
+        ont-weight: 700;
+    {% else %}
+        color: var(--color-exito);
+    {% endif %}
+}
+
 /*======= FOOTER ======*/
 
 .footer {

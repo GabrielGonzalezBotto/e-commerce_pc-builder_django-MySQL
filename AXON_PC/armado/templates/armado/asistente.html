@@ -312,6 +312,29 @@
 
         <div class="title-line" style="margin: 25px 0 15px 0;"></div>
 
+        <div class="bar-presupuesto">
+            {% if presupuesto_inicial %}
+                <div class="presuspuesto-inicial">
+                    <span>Tu Presupuesto:</span>
+                    <span><b>${{ presupuesto_inicial|floatformat:2 }}</b></span>
+                </div>
+            {% endif %}
+
+            <!--PRECIO ACUMULADO DINAMICO-->
+            <div class="gasto-total">
+                <span>Gasto Total:</span>
+                <span><b>${{ total_acumulado|floatformat:2 }}</b></span>
+            </div>
+
+            <div class="title-line" style="margin: 10px 0; border-style: solid;"></div>
+
+            <!--MUESTRA CUANTO QUEDA O CUANTO SE PASO-->
+            <div class="se-paso">
+                <span>{% if se_paso %}Te pasaste por:{% else %}Dinero Restante:{% endif %}</span>
+                <span>${{ plata_restante|floatformat:2 }}</span>
+            </div>
+        </div>
+
         <!--BOTONES-->
         <div class="asistente-actions" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
             {% if tiene_progreso %}
