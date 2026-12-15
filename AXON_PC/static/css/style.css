@@ -1749,6 +1749,19 @@ form button:hover {
     font-size: 1rem;
 }
 
+/* --------- CHECKOUT ---------*/
+
+.checkout-container {
+    padding: 30px;
+}
+
+.checkout-form {
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid var(--color-acento);
+}
+
+
 /*======= FOOTER ======*/
 
 .footer {

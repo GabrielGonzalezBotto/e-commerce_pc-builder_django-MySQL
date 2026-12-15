@@ -82,9 +82,9 @@ def limpiar_carrito(request):
 @login_required
 def checkout_view(request):
     carrito = request.session.get('carrito', {})
-    if not carrito:
-        messages.warning(request, "Tu carrito está vacío, no podés realizar un checkout.")
-        return redirect('ver_carrito')
+    #if not carrito:
+        #messages.warning(request, "Tu carrito está vacío, no podés realizar un checkout.")
+        #return redirect('ver_carrito')
     total_general = 0
     for item in carrito.values():
         total_general += float(item['precio']) * item['cantidad']
