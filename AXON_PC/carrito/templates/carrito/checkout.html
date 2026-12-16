@@ -8,42 +8,42 @@
 <div class="checkout-container">
     <div class="checkout-title">
         <h1 class="main-title">Checkout de tu carrito de compras</h1>
-        <div class="title-line"></div>
+        <div class="title-line" style="margin-bottom: 20px;"></div>
     </div>
     
     <form action="#" method="POST" class="checkout-form">
         {% csrf_token %}
 
-        <div class="checkout-input">
-            <label for="#" class="checkout-label">Nombre completo de quien recibe: </label>
-            <input type="text" name="nombre" value="{{ usuario.username }}" required class="checkout-input" >
+        <div class="input-box">
+            <!--<label for="#" class="checkout-label">Nombre completo de quien recibe: </label>-->
+            <input type="text" name="nombre" value="{{ usuario.username }}" required >
             {% if form.username.errors %}
                 <small class="text-error">{{ form.username.errors|striptags }}</small>
             {% endif %}
             <i class="fa-solid fa-user"></i>
         </div>
 
-        <div class="checkout-input">
-            <label for="#" class="checkout-label">Número de Teléfono: </label>
-            <input type="number" name="telefono" placeholder="Ej: 11 1234-5678" required class="checkout-input" >
+        <div class="input-box">
+            <!--<label for="#" class="checkout-label">Número de Teléfono: </label>-->
+            <input type="number" name="telefono" placeholder="Ingresá tu número de contatco..." required >
             {% if form.telefono.errors %}
                 <small class="text-error">{{ form.telefono.errors|striptags }}</small>
             {% endif %}
             <i class="fa-solid fa-phone"></i>
         </div>
 
-        <div class="checkout-input">
-            <label for="#" class="checkout-label">Dirección de Envío: </label>
-            <input type="text" name="direccion" placeholder="Ej: Av.Siempreviva 742" required class="checkout-input" >
+        <div class="input-box">
+            <!--<label for="#" class="checkout-label">Dirección de Envío: </label>-->
+            <input type="text" name="direccion" placeholder="Ingresá tu Dirección..." required >
             {% if form.direccion.errors %}
                 <small class="text-error">{{ form.direccion.errors|striptags }}</small>
             {% endif %}
             <i class="fa-solid fa-truck-fast"></i>
         </div>
 
-        <div class="checkout-input">
-            <label for="#" class="checkout-label">Código Postal: </label>
-            <input type="number" name="postal" placeholder="Ej: 1425" required class="checkout-input" >
+        <div class="input-box">
+            <!--<label for="#" class="checkout-label">Código Postal: </label>-->
+            <input type="number" name="postal" placeholder="Ingresá tu código postal..." required>
             {% if form.postal.errors %}
                 <small class="text-error">{{ form.postal.errors|striptags }}</small>
             {% endif %}
@@ -51,7 +51,7 @@
         </div>
 
         <!-- BOTON -->
-        <button type="submit" class="card-prod-btn">
+        <button type="submit" class="btn-start-now">
             Confirmar y Pagar <i class="fa-solid fa-check"></i>
         </button>
     </form>

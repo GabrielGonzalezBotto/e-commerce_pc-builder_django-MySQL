@@ -106,6 +106,8 @@ def procesar_compra(request):
         direccion = request.POST.get('direccion')
         telefono = request.POST.get('telefono')
         email_cliente = request.user.email
+        direccion = request.POST.get('direccion')
+        postal = request.POST.get('postal')
 
         for item  in carrito.values():
             prod_id = item['producto_id']
@@ -132,7 +134,7 @@ def procesar_compra(request):
         print("="*60)
         print(f"Para: {nombre_cliente} ({email_cliente})")
         print(f"teléfono: {telefono}")
-        print(f"Dirección de Envío: {direccion}")
+        print(f"Dirección de Envío: {direccion} (CP: {postal})")
         print("-"*60)
         print("DETALLE DEL HARDWARE COMPRADO:")
         print(desglose_productos)

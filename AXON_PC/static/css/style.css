@@ -590,7 +590,7 @@ p {
     padding: 0 10px;
     outline: none;
     background: transparent;
-    border: 1px solid var(--color-bordes);
+    border: 2px solid var(--color-bordes);
     border-radius: 12px;
     letter-spacing: 1px;
     transition: .3s;
@@ -602,7 +602,7 @@ p {
     height: 130px;
     outline: none;
     background: transparent;
-    border: 1px solid var(--color-bordes);
+    border: 2px solid var(--color-bordes);
     border-radius: 12px;
     letter-spacing: 1px;
     transition: .3s;
@@ -613,7 +613,7 @@ p {
 
 .input-box input:focus,
 .input-box textarea:focus {
-    border: 1px solid var(--color-acento);
+    border: 2px solid var(--color-acento);
 }
 
 .input-box i {
@@ -728,7 +728,7 @@ form button:hover {
 
 
 
-/*======== PRODUTO ========*/
+/*======== PRODUCTO ========*/
 
 .producto {
     max-width: 1200px;
@@ -1708,7 +1708,7 @@ form button:hover {
 
 .btn-start-now {
     background-color: var(--color-acento);
-    width: 100%;
+    width: 50%;
     padding: 14px;
     font-size: 1rem;
     text-transform: uppercase;
@@ -1756,11 +1756,32 @@ form button:hover {
 }
 
 .checkout-form {
-    padding: 20px;
-    border-radius: 8px;
-    border: 2px solid var(--color-acento);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+    width: 100%;
 }
 
+.checkout-box {
+    margin-bottom: 20px;
+}
+
+.checkout-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.checkout-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 2px solid var(--color-acento);
+    color: var(--color-text-1);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
 
 /*======= FOOTER ======*/
 
