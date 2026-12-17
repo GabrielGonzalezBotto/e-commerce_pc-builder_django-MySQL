@@ -1755,6 +1755,10 @@ form button:hover {
     padding: 30px;
 }
 
+.checkout-title {
+    font-size: 1rem;
+}
+
 .checkout-form {
     display: flex;
     flex-direction: column;
