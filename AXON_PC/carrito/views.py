@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect, get_list_or_404
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from tienda.models import Producto
 from django.contrib import messages
@@ -19,7 +19,7 @@ def ver_carrito(request):
 
 @login_required
 def agregar_al_carrito(request, producto_id):
-    producto = get_list_or_404(Producto, id=producto_id)
+    producto = get_object_or_404(Producto, id=producto_id)
     if producto.stock <= 0:
         messages.error(request, f"Lo sentimos, no hay stock disponible de {producto.nombre}.")
         return redirect('tienda')
@@ -38,7 +38,8 @@ def agregar_al_carrito(request, producto_id):
             'nombre': producto.nombre,
             'precio': float(producto.precio),
             'cantidad': 1,
-            'imagen': producto.categoria.nombre
+            'imagen': producto.imagen.url if producto.imagen else None,
+            'categoria': producto.categoria.nombre,
         }
     request.session['carrito'] = carrito
     request.session.modified = True
@@ -82,9 +83,9 @@ def limpiar_carrito(request):
 @login_required
 def checkout_view(request):
     carrito = request.session.get('carrito', {})
-    #if not carrito:
-        #messages.warning(request, "Tu carrito está vacío, no podés realizar un checkout.")
-        #return redirect('ver_carrito')
+    if not carrito:
+        messages.warning(request, "Tu carrito está vacío, no podés realizar un checkout.")
+        return redirect('ver_carrito')
     total_general = 0
     for item in carrito.values():
         total_general += float(item['precio']) * item['cantidad']

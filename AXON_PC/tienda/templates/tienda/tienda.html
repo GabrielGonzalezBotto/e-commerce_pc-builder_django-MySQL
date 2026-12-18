@@ -153,7 +153,7 @@
                     <br>
                     <span>precio: <b>${{ prod.precio|floatformat:2 }} ARS</b></span>
                     <div class="buttons">
-                        <a class="card-prod-btn" href="#">añadir</a>
+                        <a class="card-prod-btn" href="{% url 'agregar_al_carrito' prod.id %}">añadir</a>
                         <a class="card-prod-btn" href="{% url 'producto' prod.id %}">ver</a>
                     </div>
                 </div>

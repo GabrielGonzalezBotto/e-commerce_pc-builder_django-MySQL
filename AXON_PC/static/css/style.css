@@ -1749,6 +1749,13 @@ form button:hover {
     font-size: 1rem;
 }
 
+/* --------- CARRITO ----------*/
+
+.carrito-container {
+    display: flex;
+    flex-direction: column;
+}
+
 /* --------- CHECKOUT ---------*/
 
 .checkout-container {
