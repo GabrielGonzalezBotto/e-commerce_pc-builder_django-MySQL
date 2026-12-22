@@ -1751,11 +1751,39 @@ form button:hover {
 
 /* --------- CARRITO ----------*/
 
-.carrito-container {
+.carrito-layout {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: flex-start;
 }
 
+.carrito-productos {
+    flex: 2;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.carrito-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid var(--color-acento);
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.info-producto {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 2;
+    min-width: 200px;
+}
 /* --------- CHECKOUT ---------*/
 
 .checkout-container {
