@@ -1754,7 +1754,7 @@ form button:hover {
 .carrito-layout {
     display: flex;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 10px;
     align-items: flex-start;
 }
 
@@ -1770,7 +1770,7 @@ form button:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px;
+    padding: 10px;
     border-radius: 8px;
     border: 2px solid var(--color-acento);
     gap: 15px;
