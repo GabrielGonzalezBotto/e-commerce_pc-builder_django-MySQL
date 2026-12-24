@@ -18,14 +18,14 @@
         <!--SI EL CARRITO TIENE PRODUCTOS, DIBUJA LA TABLA-->
 
         {% if carrito %}
-        <div class="carrito-layout" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start;">
+        <div class="carrito-layout" >
             <!--LISTA DE PRODUCTOS (IZQUIERDA)-->
-            <div class="carrito-productos" style="flex: 2; min-width: 300px; display: flex; flex-direction: column; gap: 20px;">
+            <div class="carrito-productos" >
                 {% for key, item in carrito.items %}
-                <div class="carrito-item bg-body bg-text" style="display: flex; align-items: center; justify-content: space-between; padding: 20px; border-radius: 8px; border: 2px solid var(--color-acento); gap: 15px; flex-wrap: wrap;">
+                <div class="carrito-item bg-body bg-text" >
 
                     <!--IMAGEN Y NOMBRE-->
-                    <div class="info-producto" style="display: flex; align-items: center; gap: 15px; flex: 2; min-width: 200px;">
+                    <div class="info-producto">
                         {% if item.imagen %}
                             <img src="{{ item.imagen }}" alt="{{ item.nombre }}" style="width: 90px; object-fit: contain; border: 2px solid var(--color-acento); border-radius: 4px;">
                         {% else %}
@@ -38,19 +38,19 @@
                     </div>
 
                     <!--CONTRIL DE CANTIDADES-->
-                    <div class="cantidad-prod" style="display: flex; align-items: center; gap: 10px; justify-content: center; flex: 1;">
-                        <a href="#" class="btn-restar" style="padding: 5px 10px; background: #e74c3c; color: aliceblue; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 22px;">-</a>
+                    <div class="cantidad-prod">
+                        <a href="#" class="btn-restar">-</a>
                         <span>{{ item.cantidad }}</span>
-                        <a href="{% url 'agregar_al_carrito' item.producto_id %}"  style="padding: 5px 6px; background: var(--color-exito); color: aliceblue; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 22px;">+</a>
+                        <a href="{% url 'agregar_al_carrito' item.producto_id %}" class="btn-agergar">+</a>
                     </div>
 
                     <!--PRECIO Y ELIMINAR-->
-                    <div class="carrito-precio" style="display: flex; align-items: center; gap: 20px; justify-content: flex-end; flex: 1; min-width: 150px;">
-                        <div class="carrito-precio-container" style="text-align: right;">
+                    <div class="carrito-precio-container">
+                        <div class="carrito-precio">
                             <span style="display: block; font-size: 1rem; font-weight: 700;">${{ item.precio|floatformat:2 }}</span>
                             <small style="color: var(--color-text-2);">Unitario</small>
                         </div>
-                        <a href="{% url 'eliminar_del_carrito' item.producto_id %}"  style="color: #e74c3c; font-size: 1rem;" title="Eliminar Componente">
+                        <a href="{% url 'eliminar_del_carrito' item.producto_id %}" class="btn-dlt-carrito" title="Eliminar Componente">
                             <i class="fa-solid fa-trash-can"></i>
                         </a>
                     </div>
@@ -58,27 +58,27 @@
                 </div>
                 {% endfor %}
 
-                <a href="{% url 'limpiar_carrito' %}" class="btn-carrito-limpiar" style="color: #e74c3c; font-weight: 700; text-decoration: none; font-size: 1rem; align-self: flex-start; margin-top: 10px;">
+                <a href="{% url 'limpiar_carrito' %}" class="btn-limpiar-carrito">
                     <i class="fa-solid fa-broom"></i> Vaciar por completo el carrito
                 </a>
             </div>
 
             <!--PANEL DE RESUMEN Y CHECKOUT (DERECHA)-->
-            <div class="carrito-resumen bg-body bg-text" style="flex: 1; min-width: 280px; padding: 25px; border-radius: 8px; border: 2px solid var(--color-acento); position: sticky; top: 20px;">
+            <div class="carrito-resumen bg-body bg-text">
                 <h3 class="main-title" style="margin-top: 0; font-size: 2rem;">Resumen de Compra</h3>
                 <div class="title-line"></div>
 
-                <div class="precio-suma" style="display: flex; justify-content: space-between; font-size: 1rem; margin-bottom: 25px;">
+                <div class="precio-suma">
                     <span>Total General:</span>
                     <span style="color: var(--color-acento); font-weight: 700;">${{ total_general|floatformat:2 }} ARS</span>
                 </div>
 
-                <div class="botones-carrito" style="display: flex; flex-direction: column; gap: 12px;">
+                <div class="botones-carrito">
                     <!--BOTON DE SIMULACION DE CHECKOUT-->
-                    <a href="{% url 'checkout' %}" class="btn-checkout" style="display: block; width: 100%; text-align: center; padding: 14px; background-color: var(--color-exito); color: aliceblue; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 1rem; text-transform: uppercase;">
+                    <a href="{% url 'checkout' %}" class="btn-checkout">
                         <i class="fa-solid fa-credit-card"></i> Simular Checkout
                     </a>
-                    <a href="{% url 'tienda' %}" style="display: block; width: 100%; text-align: center; padding: 12px; border: 2px solid var(--color-acento); background-color: var(--color-acento); color: aliceblue; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 1rem;">
+                    <a href="{% url 'tienda' %}" class="btn-seguir-compra">
                         Seguir Compando
                     </a>
                 </div>
@@ -88,13 +88,13 @@
 
         <!--AVISO SI EL CARRITO ESTA VACIO-->
         {% else %}
-        <div class="alert-carrito" style="text-align: center; padding: 60px 20px; background: rgba(0,0,0,0.2); border-radius: 12px; border: 2px solid var(--color-acento);">
+        <div class="alert-carrito">
             <i class="fa-solid fa-cart-shopping" style="font-size: 60px; color: #7f8c8d; margin-bottom: 20px;"></i>
             <h2>Tu Carrito está vacío</h2>
             <p style="color: var(--color-text-2); max-width: 450px; margin: 10px auto 25px auto;">
                 ¡No te quedes sin tu setup de hardware! Podés exporar nuestra tienda tradicional o usar el asistente inteligente de compatibilidad.
             </p>
-            <div class="botones-carrito" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <div class="botones-carrito-alert">
                 <a href="{% url 'tienda' %}" class="card-prod-btn" style="display: block;">Ver Tienda</a>
                 <a href="{% url 'asistente_armado' %}" class="card-prod-btn" style="display: block;">Armar PC</a>
             </div>
