@@ -48,6 +48,7 @@ def agregar_al_carrito(request, producto_id):
 
 @login_required
 def restar_del_carrito(request, producto_id):
+    producto = get_object_or_404(Producto, id=producto_id)
     carrito = request.session.get('carrito', {})
     producto_id_str = str(producto_id)
     if producto_id_str in carrito:
@@ -57,6 +58,7 @@ def restar_del_carrito(request, producto_id):
             del carrito[producto_id_str]
         request.session['carrito'] = carrito
         request.session.modified = True
+        messages.success(request, f"Haz restado el componente {producto.nombre} de tu carrito.")
     return redirect('ver_carrito')
 
 @login_required

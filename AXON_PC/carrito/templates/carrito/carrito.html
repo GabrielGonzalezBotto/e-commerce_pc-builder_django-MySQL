@@ -39,9 +39,9 @@
 
                     <!--CONTRIL DE CANTIDADES-->
                     <div class="cantidad-prod">
-                        <a href="#" class="btn-restar">-</a>
+                        <a href="{% url 'restar_del_carrito' item.producto_id %}" class="btn-restar">-</a>
                         <span>{{ item.cantidad }}</span>
-                        <a href="{% url 'agregar_al_carrito' item.producto_id %}" class="btn-agergar">+</a>
+                        <a href="{% url 'agregar_al_carrito' item.producto_id %}" class="btn-agregar">+</a>
                     </div>
 
                     <!--PRECIO Y ELIMINAR-->
