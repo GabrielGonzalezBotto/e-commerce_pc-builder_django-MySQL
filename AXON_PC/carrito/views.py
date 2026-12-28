@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404, get_list_or_404
 from django.contrib.auth.decorators import login_required
 from tienda.models import Producto
 from django.contrib import messages
@@ -114,14 +114,14 @@ def procesar_compra(request):
 
         for item  in carrito.values():
             prod_id = item['producto_id']
-            producto_db = get_list_or_404(Producto, id=prod_id)
+            producto_db = get_object_or_404(Producto, id=prod_id)
             if producto_db.stock < item['cantidad']:
                 messages.error(request, f"¡Error de Stock! El producto {producto_db.nombre} se quedó son unidades disponibles.")
                 return redirect('ver_carrito')
 
         for item in carrito.values():
             prod_id = item['producto_id']
-            producto_db = get_list_or_404(Producto, id=prod_id)
+            producto_db = get_object_or_404(Producto, id=prod_id)
             producto_db.stock -= item['cantidad']
             producto_db.save()
 
