@@ -132,24 +132,20 @@ def procesar_compra(request):
             total_general += subtotal
             desglose_productos += f"- {item['nombre']} x{item['cantidad']} : ${subtotal:.2f} ARS\n"
 
-        print("\n" + "="*60)
-        print(" AXON PC - COMPROBANTE DE COMPRA GENERADO ")
-        print("="*60)
-        print(f"Para: {nombre_cliente} ({email_cliente})")
-        print(f"teléfono: {telefono}")
-        print(f"Dirección de Envío: {direccion} (CP: {postal})")
-        print("-"*60)
-        print("DETALLE DEL HARDWARE COMPRADO:")
-        print(desglose_productos)
-        print("-"*60)
-        print(f"TOTAL ABONADO: ${total_general:.2f} ARS")
-        print("ESTADO DEL PAGO: APROBADO (Simulación Pasarela Exitosa)")
-        print("="*60 + "\n")
+        datos_comprobante = {
+            'nombre': nombre_cliente,
+            'email': email_cliente,
+            'telefono': telefono,
+            'direccion': direccion,
+            'postal': postal,
+            'items': list(carrito.values()),
+            'total': total_general,
+        }
 
         request.session['carrito'] = {}
         request.session.modified = True
 
         messages.success(request, f"¡Gracias por tu compra, {nombre_cliente}! El pedido fue procesado. Revisá la terminal para ver el comprobante simulado.")
-        return redirect('tienda')
+        return redirect('carrito/comprobante.html', {'ticket': datos_comprobante})
 
     return redirect('ver_carrito')
