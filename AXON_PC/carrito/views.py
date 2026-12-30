@@ -145,7 +145,7 @@ def procesar_compra(request):
         request.session['carrito'] = {}
         request.session.modified = True
 
-        messages.success(request, f"¡Gracias por tu compra, {nombre_cliente}! El pedido fue procesado. Revisá la terminal para ver el comprobante simulado.")
-        return redirect('carrito/comprobante.html', {'ticket': datos_comprobante})
+        messages.success(request, f"¡Gracias por tu compra, {nombre_cliente}! El pedido fue procesado. Será recivido dentro de los siguentes 5 días habiles.")
+        return render(request, 'carrito/comprobante.html', {'ticket': datos_comprobante})
 
     return redirect('ver_carrito')

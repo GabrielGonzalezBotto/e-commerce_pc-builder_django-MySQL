@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Axon PC - Comprobante de Compra{% endblock %}
+
+{% block content %}
+
+<div class="login-container bg-body bg-text">
+    <div class="login-card">
+
+        <div class="comprobante-header">
+            <i class="fa-solid fa-circle-check" style="font-size: 50px; color: #2ec4b6; margin-bottom: 10px;"></i>
+            <h2 class="main-title">¡Compra Simulada con Éxito!</h2>
+            <p>Este es tu comprobante digital de Axon PC</p>
+            <div class="title-line" style="margin: 15px auto;"></div>
+        </div>
+
+        <!-- DATOS DE ENVÍO -->
+        <div class="info-envio">
+            <p><strong>Cliente:</strong>{{ ticket.nombre }} ({{ ticket.email }})</p>
+            <p><strong>Teléfono:</strong> {{ ticket.telefono}}</p>
+            <p><strong>Envío a:</strong> {{ ticket.direccion }} - CP: {{ ticket.postal }}</p>
+        </div>
+
+        <div class="title-line" style="margin: 15px 0; border-style: solid;"></div>
+
+        <!-- LISTA DE HARDWARE COMPRADO -->
+        <h3>Detalle del Pedido:</h3>
+        <ul class="lista-items">
+            {% for item in ticket.items %}
+                <li class="info-items">
+                    <span>{{ item.nombre }} <b>(x{{ item.cantidad }})</b></span>
+                    <span>${{ item.precio|floatformat:2 }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="title-line" style="margin: 15px 0;"></div>
+
+        <!-- TOTAL -->
+        <div class="total-container">
+            <span>Total Abonado:</span>
+            <span>${{ ticket.total|floatformat:2 }} ARS</span>
+        </div>
+
+        <a href="{% url 'tienda' %}" class="btn-login">
+            Volver a la Tienda
+        </a>
+    </div>
+</div>
+
+{% endblock %}
