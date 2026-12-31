@@ -6,26 +6,26 @@
 {% block content %}
 
 <div class="login-container bg-body bg-text">
-    <div class="login-card">
+    <div class="login-card" style="max-width: 600px; text-align: center;">
 
         <div class="comprobante-header">
-            <i class="fa-solid fa-circle-check" style="font-size: 50px; color: #2ec4b6; margin-bottom: 10px;"></i>
+            <i class="fa-solid fa-circle-check" style="font-size: 50px; color: var(--color-exito); margin-bottom: 10px;"></i>
             <h2 class="main-title">¡Compra Simulada con Éxito!</h2>
-            <p>Este es tu comprobante digital de Axon PC</p>
+            <p style="color: var(--color-text-2); font-size: 1rem;">Este es tu comprobante digital de Axon PC</p>
             <div class="title-line" style="margin: 15px auto;"></div>
         </div>
 
         <!-- DATOS DE ENVÍO -->
         <div class="info-envio">
-            <p><strong>Cliente:</strong>{{ ticket.nombre }} ({{ ticket.email }})</p>
-            <p><strong>Teléfono:</strong> {{ ticket.telefono}}</p>
-            <p><strong>Envío a:</strong> {{ ticket.direccion }} - CP: {{ ticket.postal }}</p>
+            <p><strong style="color: var(--color-acento);">Cliente:</strong> {{ ticket.nombre }} ({{ ticket.email }})</p>
+            <p><strong style="color: var(--color-acento);">Teléfono:</strong> {{ ticket.telefono}}</p>
+            <p><strong style="color: var(--color-acento);">Envío a:</strong> {{ ticket.direccion }} - CP: {{ ticket.postal }}</p>
         </div>
 
-        <div class="title-line" style="margin: 15px 0; border-style: solid;"></div>
+        <div class="title-line" style="margin: 15px 0;"></div>
 
         <!-- LISTA DE HARDWARE COMPRADO -->
-        <h3>Detalle del Pedido:</h3>
+        <h3 class="main-title">Detalle del Pedido:</h3>
         <ul class="lista-items">
             {% for item in ticket.items %}
                 <li class="info-items">
@@ -43,7 +43,7 @@
             <span>${{ ticket.total|floatformat:2 }} ARS</span>
         </div>
 
-        <a href="{% url 'tienda' %}" class="btn-login">
+        <a href="{% url 'tienda' %}" class="btn-login" style="display: block; text-align: center; text-decoration: none;">
             Volver a la Tienda
         </a>
     </div>

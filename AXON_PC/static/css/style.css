@@ -1937,6 +1937,46 @@ form button:hover {
     box-sizing: border-box;
 }
 
+/*------ COMPROBANTE DE COMPRA -------*/
+
+.comprobante-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.comprobante-header i {
+    font-size: 50px;
+    color: var(--color-exito);
+    margin-bottom: 10px;
+}
+
+.info-envio {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.lista-items {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.info-items {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.total-container {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
 /*======= FOOTER ======*/
 
 .footer {
