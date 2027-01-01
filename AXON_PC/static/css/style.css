@@ -1952,8 +1952,8 @@ form button:hover {
 
 .info-envio {
     margin-bottom: 20px;
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
 .lista-items {
@@ -1972,7 +1972,7 @@ form button:hover {
 .total-container {
     display: flex;
     justify-content: space-between;
-    font-size: 1.5rem;
+    font-size: 1rem;
     font-weight: 700;
     margin-bottom: 25px;
 }

@@ -6,7 +6,7 @@
 {% block content %}
 
 <div class="login-container bg-body bg-text">
-    <div class="login-card" style="max-width: 600px; text-align: center;">
+    <div class="login-card" style="max-width: 600px; text-align: left;">
 
         <div class="comprobante-header">
             <i class="fa-solid fa-circle-check" style="font-size: 50px; color: var(--color-exito); margin-bottom: 10px;"></i>
@@ -40,7 +40,7 @@
         <!-- TOTAL -->
         <div class="total-container">
             <span>Total Abonado:</span>
-            <span>${{ ticket.total|floatformat:2 }} ARS</span>
+            <span style="color: var(--color-acento);">${{ ticket.total|floatformat:2 }} ARS</span>
         </div>
 
         <a href="{% url 'tienda' %}" class="btn-login" style="display: block; text-align: center; text-decoration: none;">
